@@ -1,0 +1,125 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            Редактировать: {{ $personnel->full_name }}
+        </h2>
+    </x-slot>
+
+    <div class="py-12">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6">
+                    <form method="POST" action="{{ route('personnel.update', $personnel) }}">
+                        @csrf
+                        @method('PUT')
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="service_number" class="block text-sm font-medium text-gray-700">Личный номер
+                                    *</label>
+                                <input type="text" name="service_number" id="service_number"
+                                    value="{{ old('service_number', $personnel->service_number) }}" required
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                @error('service_number')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label for="full_name" class="block text-sm font-medium text-gray-700">ФИО *</label>
+                                <input type="text" name="full_name" id="full_name"
+                                    value="{{ old('full_name', $personnel->full_name) }}" required
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                @error('full_name')
+                                    <p class="mt-1 text-sm text-red-600">{{ $message }}</p>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label for="rank" class="block text-sm font-medium text-gray-700">Звание *</label>
+                                <select name="rank" id="rank" required
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                    @foreach($ranks as $rank)
+                                        <option value="{{ $rank }}" {{ old('rank', $personnel->rank) == $rank ? 'selected' : '' }}>{{ $rank }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="unit" class="block text-sm font-medium text-gray-700">Подразделение
+                                    *</label>
+                                <input type="text" name="unit" id="unit" value="{{ old('unit', $personnel->unit) }}"
+                                    required
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            </div>
+
+                            <div>
+                                <label for="birth_date" class="block text-sm font-medium text-gray-700">Дата рождения
+                                    *</label>
+                                <input type="date" name="birth_date" id="birth_date"
+                                    value="{{ old('birth_date', $personnel->birth_date->format('Y-m-d')) }}" required
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            </div>
+
+                            <div>
+                                <label for="service_start_date" class="block text-sm font-medium text-gray-700">Дата
+                                    начала службы *</label>
+                                <input type="date" name="service_start_date" id="service_start_date"
+                                    value="{{ old('service_start_date', $personnel->service_start_date->format('Y-m-d')) }}"
+                                    required
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            </div>
+
+                            <div>
+                                <label for="gender" class="block text-sm font-medium text-gray-700">Пол *</label>
+                                <select name="gender" id="gender" required
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                                    <option value="male" {{ old('gender', $personnel->gender) == 'male' ? 'selected' : '' }}>Мужской</option>
+                                    <option value="female" {{ old('gender', $personnel->gender) == 'female' ? 'selected' : '' }}>Женский</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-700">Телефон</label>
+                                <input type="text" name="phone" id="phone" value="{{ old('phone', $personnel->phone) }}"
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            </div>
+
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                                <input type="email" name="email" id="email"
+                                    value="{{ old('email', $personnel->email) }}"
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                            </div>
+
+                            <div>
+                                <label class="flex items-center">
+                                    <input type="checkbox" name="is_active" value="1" {{ old('is_active', $personnel->is_active) ? 'checked' : '' }}
+                                        class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                                    <span class="ml-2 text-sm text-gray-600">Активен</span>
+                                </label>
+                            </div>
+
+                            <div class="md:col-span-2">
+                                <label for="notes" class="block text-sm font-medium text-gray-700">Заметки</label>
+                                <textarea name="notes" id="notes" rows="3"
+                                    class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('notes', $personnel->notes) }}</textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex justify-end gap-4">
+                            <a href="{{ route('personnel.show', $personnel) }}"
+                                class="inline-flex items-center px-4 py-2 bg-gray-200 border border-transparent rounded-md font-semibold text-xs text-gray-700 uppercase tracking-widest hover:bg-gray-300">
+                                Отмена
+                            </a>
+                            <button type="submit"
+                                class="inline-flex items-center px-4 py-2 bg-indigo-600 border border-transparent rounded-md font-semibold text-xs text-white uppercase tracking-widest hover:bg-indigo-700">
+                                Сохранить
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>
